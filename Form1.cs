@@ -19,23 +19,36 @@ namespace Tetris_Clone
 		{
 			System.Diagnostics.Debug.WriteLine("Initializing.");
 			InitializeComponent();
-			//// Screen fill test
-			//// Iterate through columns
-			//for (int i = 0; i < MAX_WIDTH; i++)
-			//{
-			//	// Iterate through rows
-			//	for (int j = 0; j < MAX_HEIGHT; j++)
-			//	{
-			//		BlockArray[i, j] = new Block { Color = GetRandomBlockColor() };
-			//	}
-			//}
 			Tetramino.SpawnTetramino(BlockArray);
-			//Tetramino.SpawnTetramino(BlockArray, TetraminoShape.I);
 		}
-
 		private void gameTimer_Tick(object sender, EventArgs e)
 		{
-			if (!Tetramino.currentTetramino.FallDown(BlockArray)) {
+			if (!Tetramino.currentTetramino.FallDown(BlockArray))
+			{
+				// Check for line clears
+				for (int i = 0; i < MAX_HEIGHT; i++)
+				{
+					// Count amount of blocks in a row
+					int count = 0;
+					for (int j = 0; j < MAX_WIDTH; j++)
+					{
+						if (BlockArray[j, i] != null)
+						{
+							count++;
+						}
+					}
+					// If row is full, clear it
+					if (count == MAX_WIDTH) { 
+						for (int k = 0; k < 10; k++)
+						{
+							BlockArray[k, i] = null;
+						}
+					}
+					for (int rows = i; rows > -1; rows--) {
+						BlockArray[i] = 
+					}
+				}
+				// Spawn next tetramino
 				if (!Tetramino.SpawnTetramino(BlockArray))
 				{
 					GameOver();
@@ -43,7 +56,6 @@ namespace Tetris_Clone
 			}
 			gamePictureBox.Invalidate();
 		}
-
 		private void DrawCanvas(object sender, PaintEventArgs e)
 		{
 			Graphics canvas = e.Graphics;
@@ -51,35 +63,35 @@ namespace Tetris_Clone
 			{
 				for (int j = 0; j < MAX_HEIGHT; j++)
 				{
-					if (BlockArray[i,j] != null)
+					if (BlockArray[i, j] != null)
 					{
 						canvas.DrawImage(Image.FromFile(BlockArray[i, j].GetBlockImagePath()), new Point(i * BLOCK_SIZE, j * BLOCK_SIZE));
 					}
 				}
 			}
 		}
-
-		/// <summary>
-		/// Returns a random block color from the available options given by the enum BlockColor. Useful for debugging / testing.
-		/// </summary>
-		/// <returns>A random value of the enum BlockColor</returns>
-		private BlockColor GetRandomBlockColor()
-		{
-			List<BlockColor> colors = new List<BlockColor>() {
-				BlockColor.BLUE,
-				BlockColor.DARKBLUE,
-				BlockColor.GREEN,
-				BlockColor.ORANGE,
-				BlockColor.PINK,
-				BlockColor.RED,
-				BlockColor.YELLOW
-			};
-			return rand.GetItems(colors.ToArray(), 1)[0];
-		}
-
 		private void GameOver()
 		{
 			Close();
+		}
+		private void Form1_KeyDown(object sender, KeyEventArgs e)
+		{
+			if (e.KeyCode == Keys.A) {
+				Tetramino.currentTetramino.MoveLeft(BlockArray);
+			}
+			if (e.KeyCode == Keys.D)
+			{
+				Tetramino.currentTetramino.MoveRight(BlockArray);
+			}
+			if (e.KeyCode == Keys.E)
+			{
+				Tetramino.currentTetramino.Rotate(BlockArray, true);
+			}
+			if (e.KeyCode == Keys.Q)
+			{
+				Tetramino.currentTetramino.Rotate(BlockArray, false);
+			}
+			gamePictureBox.Invalidate();
 		}
 	}
 }

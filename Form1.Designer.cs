@@ -48,6 +48,7 @@
 			// gameTimer
 			// 
 			gameTimer.Enabled = true;
+			gameTimer.Interval = 200;
 			gameTimer.Tick += gameTimer_Tick;
 			// 
 			// labelScore
@@ -68,6 +69,7 @@
 			Controls.Add(gamePictureBox);
 			Name = "Form1";
 			Text = "Form1";
+			KeyDown += Form1_KeyDown;
 			((System.ComponentModel.ISupportInitialize)gamePictureBox).EndInit();
 			ResumeLayout(false);
 			PerformLayout();
